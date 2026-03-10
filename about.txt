@@ -189,3 +189,13 @@ payload: {
     }
   ]
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+ENV 
+
+DB_HOST=localhost
+DB_USER=postgres
+DB_PASSWORD=admin
+DB_NAME=whatsapp_auto
+API_URL="http://localhost:8000/api"
