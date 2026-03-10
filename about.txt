@@ -1,0 +1,191 @@
+TABLE
+
+-- DROP TABLE IF EXISTS public.bot_sessions;
+CREATE TABLE IF NOT EXISTS public.bot_sessions
+(
+    id integer NOT NULL DEFAULT nextval('bot_sessions_id_seq'::regclass),
+    user_id character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    state character varying(50) COLLATE pg_catalog."default" DEFAULT 'START'::character varying,
+    session_start timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    session_end timestamp without time zone,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    created_at timestamp without time zone DEFAULT now(),
+    CONSTRAINT bot_sessions_pkey PRIMARY KEY (id)
+)
+TABLESPACE pg_default;
+ALTER TABLE IF EXISTS public.bot_sessions
+    OWNER to postgres;
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+API FOR BOT TESTING 
+
+
+STEP-1
+payload: {
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "1280790487214398",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "919265288128",
+              "phone_number_id": "994283333761879"
+            },
+            "contacts": [
+              {
+                "profile": {
+                  "name": "BHARGAV DUDANI"
+                },
+                "wa_id": "919558539815"
+              }
+            ],
+            "messages": [
+              {
+                "from": "919558539815",
+                "id": "wamid.HI_TEST",
+                "timestamp": "1772269370",
+                "type": "text",
+                "text": {
+                  "body": "hi"
+                }
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}
+
+
+STEP-2
+payload: {
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "1280790487214398",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "919265288128",
+              "phone_number_id": "994283333761879"
+            },
+            "contacts": [
+              {
+                "profile": {
+                  "name": "BHARGAV DUDANI"
+                },
+                "wa_id": "919558539815"
+              }
+            ],
+            "messages": [
+              {
+                "from": "919558539815",
+                "id": "wamid.STEP1_TEST",
+                "timestamp": "1772269371",
+                "type": "text",
+                "text": {
+                  "body": "STEP1"
+                }
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}
+
+
+STEP-3
+payload: {
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "1280790487214398",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "919265288128",
+              "phone_number_id": "994283333761879"
+            },
+            "contacts": [
+              {
+                "profile": {
+                  "name": "BHARGAV DUDANI"
+                },
+                "wa_id": "919558539815"
+              }
+            ],
+            "messages": [
+              {
+                "from": "919558539815",
+                "id": "wamid.STEP2_TEST",
+                "timestamp": "1772269372",
+                "type": "text",
+                "text": {
+                  "body": "STEP2"
+                }
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}
+
+
+
+STEP-4
+payload: {
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "1280790487214398",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "919265288128",
+              "phone_number_id": "994283333761879"
+            },
+            "contacts": [
+              {
+                "profile": {
+                  "name": "BHARGAV DUDANI"
+                },
+                "wa_id": "919558539815"
+              }
+            ],
+            "messages": [
+              {
+                "from": "919558539815",
+                "id": "wamid.FINISH_TEST",
+                "timestamp": "1772269373",
+                "type": "text",
+                "text": {
+                  "body": "FINISH"
+                }
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}
